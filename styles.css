@@ -360,6 +360,7 @@ main{
   border-radius:18px;
   padding:9px;
   min-width:0;
+  overflow:hidden;
   display:grid;
   gap:7px;
   background:
@@ -644,6 +645,7 @@ main{
   gap:4px;
 }
 .controls button{
+  min-width:0;
   min-height:33px;
   padding:3px 3px;
   font-size:9.5px;
@@ -653,6 +655,8 @@ main{
   justify-content:center;
   gap:2.5px;
   white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .controls .play{
   color:#ffffff;
@@ -1380,45 +1384,54 @@ dialog h2{font-size:17px;margin:0;color:var(--gold)}
 
   #decks:not([hidden]){
     display:grid;
-    grid-template-columns:minmax(0,1.65fr) minmax(200px,.95fr);
+    grid-template-columns:minmax(0,1.85fr) minmax(195px,.85fr);
     grid-template-areas:
       "pads pads"
       "decks mixer"
       "cross cross";
-    gap:4px 5px;
+    gap:3px 5px;
     align-items:stretch;
   }
   #decks > .quick-pads{grid-area:pads}
-  #decks > #deck-grid{grid-area:decks;gap:4px;align-content:stretch}
-  #decks > .live-mixer{grid-area:mixer;gap:4px;padding:4px;align-items:stretch}
+  #decks > #deck-grid{grid-area:decks;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-content:stretch;min-width:0}
+  #decks > .live-mixer{grid-area:mixer;gap:3px;padding:3px;align-items:stretch;min-width:0}
   #decks > .cross-panel{grid-area:cross}
 
   .quick-pads{padding:2px 7px}
-  .quick-pad{min-height:23px;padding:2px 6px}
+  .quick-pad{min-height:22px;padding:2px 6px}
   .quick-pad-number{font-size:7.5px}
   .quick-pad-name{font-size:6.5px}
   .quick-pad-indicator{display:none}
-  .quick-stop-btn{width:24px;height:24px;min-height:24px}
+  .quick-stop-btn{width:23px;height:23px;min-height:23px}
 
-  .deck{padding:4px 5px;gap:3px}
+  .deck{padding:4px 5px;gap:3px;min-width:0;overflow:hidden}
+  .deck-head{gap:4px}
+  .deck-id{width:20px;height:18px;font-size:11px;border-radius:5px}
+  .deck-title{font-size:9.5px}
+  .deck-more{width:20px;height:16px;min-height:16px;font-size:9px}
+  .wave-row{gap:4px}
+  .times-val{font-size:8.5px}
   .wave{height:16px}
-  .deck-stage{grid-template-columns:25px minmax(0,1fr) 25px;gap:3px}
-  .pitch-slot{width:20px;height:70px}
-  .disc{width:min(100%,96px)}
-  .side-btns button{width:24px;height:18px;min-height:18px;font-size:8.5px}
-  .side-btns button.volta{width:24px;height:24px;min-height:24px}
-  .controls button{min-height:22px;font-size:7.5px;padding:1px}
+  .deck-stage{grid-template-columns:24px minmax(0,1fr) 24px;gap:3px}
+  .pitch-slot{width:20px;height:62px}
+  .disc{width:min(100%,84px)}
+  .side-btns{gap:2px}
+  .side-btns button{width:23px;height:17px;min-height:17px;font-size:8px}
+  .side-btns button.volta{width:23px;height:23px;min-height:23px}
+  .controls{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+  .controls .play{grid-column:span 2}
+  .controls button{min-height:20px;font-size:7px;padding:1px 2px;border-radius:6px;gap:1.5px}
 
-  .fader-card{padding:3px 2px 4px;gap:2px}
-  .fader-head{font-size:8px;min-height:12px}
-  .fader-letter{font-size:11px}
-  .fader-body{gap:3px;height:100%;align-items:stretch}
-  .fader-slot{width:28px;height:100%;min-height:76px}
+  .fader-card{padding:3px 2px 3px;gap:2px;min-width:0}
+  .fader-head{font-size:7.5px;min-height:12px}
+  .fader-letter{font-size:10.5px}
+  .fader-body{gap:2px;height:100%;align-items:stretch}
+  .fader-slot{width:24px;height:100%;min-height:66px}
   .vu-meter{justify-content:center}
   .vu-led{width:5px;height:3.5px}
-  .mute-btn{width:32px;height:19px;min-height:19px}
+  .mute-btn{width:30px;height:18px;min-height:18px}
 
-  .cross-panel{padding:3px 10px}
-  .cross-side{font-size:14px}
-  .cross-slot,#cross{height:20px}
+  .cross-panel{padding:2px 10px}
+  .cross-side{font-size:13px}
+  .cross-slot,#cross{height:18px}
 }
