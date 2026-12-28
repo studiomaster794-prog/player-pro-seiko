@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040812"><title>Seiko DJ Pro • Android</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icon.png"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <span id="clock" aria-label="Relógio">00:00</span>
+    <div class="brand">
+      <canvas id="header-spectrum" class="brand-spectrum" aria-hidden="true"></canvas>
+      <div class="brand-text">
+        <strong><span class="brand-seiko">SEIKO</span> <span class="brand-pro">DJ PRO</span></strong>
+        <small>DECK MIXER DIGITAL</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="settings" class="icon-btn" aria-label="Personalizar" title="Personalizar">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav aria-label="Áreas do player">
+    <button data-tab="decks" class="active">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/></svg>
+      <span>DECKS</span>
+    </button>
+    <button data-tab="library">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span>MÚSICAS</span> <em id="lib-count">0</em>
+    </button>
+    <button data-tab="queue">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+      <span>FILA (<em id="queue-count">0</em>)</span>
+    </button>
+    <button data-tab="pads">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+      <span>VINHETAS</span>
+    </button>
+    <button data-tab="mixer">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>MIXER</span>
+    </button>
+  </nav>
+
+  <main>
+    <section id="decks" class="page">
+      <div class="quick-pads" aria-label="Vinhetas rápidas">
+        <div class="quick-pads-head">
+          <strong>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            VINHETAS RÁPIDAS
+          </strong>
+        </div>
+        <div class="quick-pads-strip">
+          <div id="quick-pad-grid"></div>
+          <button id="quick-stop-pads" type="button" class="quick-stop-btn" aria-label="Parar todas as vinhetas" title="Parar todas as vinhetas"><span class="stop-sq" aria-hidden="true">■</span><span>PARAR <br>TODAS</span></button>
+        </div>
+      </div>
+
+      <div id="deck-grid"></div>
+
+      <div class="live-mixer" aria-label="Alavancas de volume">
+        <div class="fader-card live-pad">
+          <div class="fader-head">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 11 18-5v12L3 13v-2Z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+            <span>VINHETA</span>
+          </div>
+          <div class="fader-body">
+            <div class="fader-slot">
+              <input id="live-pad" class="v-fader" type="range" min="0" max="1.2" step=".01" value="1" aria-label="Volume das vinhetas">
+            </div>
+            <div class="vu-meter" data-vu="pad" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="mute-btn" data-mute="pad" aria-pressed="false" aria-label="Mutar vinhetas"></button>
+        </div>
+
+        <div class="fader-card live-a">
+          <div class="fader-head"><span class="fader-letter">A</span></div>
+          <div class="fader-body">
+            <div class="fader-slot">
+              <input id="live-a" class="v-fader" type="range" min="0" max="1" step=".01" value=".9" aria-label="Volume do Deck A">
+            </div>
+            <div class="vu-meter" data-vu="A" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="mute-btn" data-mute="A" aria-pressed="false" aria-label="Mutar Deck A"></button>
+        </div>
+
+        <div class="fader-card live-b">
+          <div class="fader-head"><span class="fader-letter">B</span></div>
+          <div class="fader-body">
+            <div class="fader-slot">
+              <input id="live-b" class="v-fader" type="range" min="0" max="1" step=".01" value=".9" aria-label="Volume do Deck B">
+            </div>
+            <div class="vu-meter" data-vu="B" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="mute-btn" data-mute="B" aria-pressed="false" aria-label="Mutar Deck B"></button>
+        </div>
+
+        <div class="fader-card live-master">
+          <div class="fader-head">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <span>GERAL</span>
+          </div>
+          <div class="fader-body">
+            <div class="fader-slot">
+              <input id="live-master" class="v-fader" type="range" min="0" max="1" step=".01" value=".85" aria-label="Volume geral">
+            </div>
+            <div class="vu-meter" data-vu="master" aria-hidden="true"></div>
+          </div>
+          <button type="button" class="mute-btn" data-mute="master" aria-pressed="false" aria-label="Mutar volume geral"></button>
+        </div>
+      </div>
+
+      <div class="cross-panel" aria-label="Crossfader">
+        <span class="cross-side cross-a">A</span>
+        <div class="cross-slot">
+          <input id="cross" type="range" min="-1" max="1" value="0" step=".01" aria-label="Crossfader">
+        </div>
+        <span class="cross-side cross-b">B</span>
+      </div>
+    </section>
+
+    <section id="library" class="page" hidden>
+      <div class="toolbar">
+        <button id="add-folder" class="primary">+ PASTA</button>
+        <button id="add-files">+ MÚSICAS</button>
+        <input id="folder-input" type="file" webkitdirectory multiple hidden>
+        <input id="files-input" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac,.opus" multiple hidden>
+      </div>
+      <input id="search" type="search" placeholder="Buscar música pelo nome" aria-label="Buscar música">
+      <div class="toolbar">
+        <button id="hide-played" aria-pressed="false">OCULTAR TOCADAS</button>
+        <button id="new-party">NOVA FESTA</button>
+      </div>
+      <div id="tracks" class="track-list"></div>
+    </section>
+
+    <section id="queue" class="page" hidden>
+      <div class="toolbar">
+        <button id="next" class="primary grow">CARREGAR PRÓXIMA</button>
+        <button id="clear-queue">LIMPAR FILA</button>
+      </div>
+      <div id="queue-list" class="track-list"></div>
+    </section>
+
+    <section id="pads" class="page" hidden>
+      <div class="toolbar">
+        <strong>6 VINHETAS</strong>
+        <button id="stop-pads">■ PARAR TODAS</button>
+      </div>
+      <label class="slider-label">Volume das vinhetas<input id="pad-volume" type="range" min="0" max="1.2" step=".01" value="1"></label>
+      <div id="pad-grid"></div>
+    </section>
+
+    <section id="mixer" class="page" hidden>
+      <div id="mix-grid"></div>
+      <label class="slider-label">MASTER<input id="master" type="range" min="0" max="1" step=".01" value=".85"></label>
+      <button id="reset-eq">ZERAR EQ</button>
+    </section>
+  </main>
+
+  <div id="now-bar"><span id="now-a">A • Livre</span><span id="now-b">B • Livre</span></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <dialog id="settings-dialog">
+    <form method="dialog">
+      <h2>Personalização</h2>
+      <label>Logo do vinil<input id="logo-input" type="file" accept="image/*"></label>
+      <label>Tamanho da logo<input id="logo-size" type="range" min=".65" max="1.4" step=".01" value="1"></label>
+      <button type="button" id="logo-reset">RESTAURAR LOGO</button>
+      <button class="primary">PRONTO</button>
+    </form>
+  </dialog>
+
+  <dialog id="pad-dialog">
+    <form method="dialog">
+      <h2 id="pad-title">Vinheta</h2>
+      <label>Arquivo<input id="pad-file" type="file" accept="audio/*,.mp3,.wav,.flac,.ogg,.m4a,.aac"></label>
+      <label>Nome<input id="pad-name" maxlength="32"></label>
+      <label>Cor<input id="pad-color" type="color"></label>
+      <label>Volume<input id="pad-gain" type="range" min="0" max="1.2" step=".01"></label>
+      <button type="button" id="pad-clear">LIMPAR VINHETA</button>
+      <button class="primary">PRONTO</button>
+    </form>
+  </dialog>
+
+  <script>
+    // Arquivos locais nao permitem imports ES em todos os navegadores.
+    const entry = document.createElement('script');
+    if (location.protocol === 'file:') {
+      entry.src = 'app-local.js';
+    } else {
+      entry.type = 'module';
+      entry.src = 'app.js';
+    }
+    entry.onerror = () => {
+      const msg = document.createElement('div');
+      msg.className = 'empty';
+      msg.textContent = 'Não foi possível iniciar os discos. Abra a pasta completa e execute testar-no-pc.cmd.';
+      document.getElementById('deck-grid').append(msg);
+    };
+    document.body.append(entry);
+  </script>
+</body>
+</html>
